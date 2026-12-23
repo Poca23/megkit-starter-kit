@@ -1,4 +1,4 @@
-# MEGKit (My Eco Gate Kit)
+# MEGKit (My Eco Gate Kits)
 
 > Kit de démarrage modulaire, multi-langage et multi-OS, par Claire Naudin, CND — « Web Is Yours ».
 
