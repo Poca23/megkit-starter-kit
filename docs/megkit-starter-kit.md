@@ -1,8 +1,16 @@
-# Template : trois barrières de déploiement
+# MEGKit Starter Kit : guide d'utilisation
 
-Un dossier `deploy/` à copier dans n'importe quel projet. Il bloque le déploiement si une règle n'est pas respectée, et explique comment corriger.
+Ce guide explique comment utiliser les **trois barrières de déploiement** de MEGKit Starter Kit et comment installer ses **thèmes VS Code**. Les barrières bloquent le déploiement si une règle n'est pas respectée, et expliquent comment corriger.
 
-## Ce que le template vérifie
+## État actuel
+
+| Élément                                         | État                              |
+| ----------------------------------------------- | --------------------------------- |
+| Trois barrières (locale, pre-push, CI)          | Disponible                        |
+| Thèmes MEGKit Dark et Light (`megkit-theme/`)   | Disponible, installation manuelle |
+| Commandes `megkit` et `meg`, modules, interface | Prévu, pas encore livré           |
+
+## Ce que le kit vérifie
 
 | Barrière        | Fichier                    | Quand                         | Effet                   |
 | --------------- | -------------------------- | ----------------------------- | ----------------------- |
@@ -40,6 +48,8 @@ Exceptions : les fichiers `__init__` et `index` n'exigent pas de test.
 4. **Vérifiez** : `python3 deploy/check.py` doit afficher trois `OK`.
 5. **Commitez et poussez** : la CI s'exécute (onglet Actions du dépôt).
 
+Vous pouvez aussi partir du bouton **Use this template** de la page GitHub du dépôt : il crée un nouveau dépôt qui contient déjà ces fichiers. Faites ensuite les étapes 2 à 5.
+
 ## Configuration
 
 | Clé                | Rôle                                      |
@@ -57,7 +67,7 @@ Exceptions : les fichiers `__init__` et `index` n'exigent pas de test.
 | JavaScript | `[".js"]`    | `src/features`     | `npm test`             |
 | PHP        | `[".php"]`   | `src/features`     | `vendor/bin/phpunit`   |
 
-La CI fournie installe Python 3.14. Pour un projet Node, Java ou Go, ajoutez dans `ci.yml` l'étape d'installation du langage (`actions/setup-node`, etc.) et celle des dépendances (`npm ci`, etc.) **avant** `python3 deploy/check.py`.
+La CI fournie installe Python 3.14 (workflow « Barrière 3 - CI »). Pour un projet Node, Java ou Go, ajoutez dans `ci.yml` l'étape d'installation du langage (`actions/setup-node`, etc.) et celle des dépendances (`npm ci`, etc.) **avant** `python3 deploy/check.py`.
 
 ## Lire un échec
 
@@ -69,11 +79,48 @@ Chaque message donne le fichier, le pourquoi et la correction.
 | `… n'a pas de test`         | Test manquant     | Créez le fichier indiqué                                |
 | `Les tests échouent`        | Un test échoue    | Lancez la commande indiquée, corrigez la ligne signalée |
 
+## Thèmes VS Code
+
+Le dossier `megkit-theme/` contient **MEGKit Dark** et **MEGKit Light**, en JSON strict (sans commentaires).
+
+| Fichier                                 | Rôle                              |
+| --------------------------------------- | --------------------------------- |
+| `megkit-theme/package.json`             | Déclare les deux thèmes à VS Code |
+| `megkit-theme/themes/megkit-dark.json`  | Thème sombre                      |
+| `megkit-theme/themes/megkit-light.json` | Thème clair                       |
+
+**Installation manuelle, dans l'ordre :**
+
+1. Copiez le dossier `megkit-theme/` dans `~/.vscode/extensions/` (Windows : `%USERPROFILE%\.vscode\extensions\`).
+2. Rechargez VS Code : `Ctrl+Shift+P`, puis `Developer: Reload Window`.
+3. Choisissez le thème : `Ctrl+K Ctrl+T`, puis **MEGKit Dark** ou **MEGKit Light**.
+
+Votre `settings.json` personnel n'est pas touché par cette installation. Il reste local et n'est pas versionné.
+
+## Fichiers locaux, non versionnés
+
+| Fichier ou dossier | Pourquoi                                                |
+| ------------------ | ------------------------------------------------------- |
+| `perso/`           | Notes personnelles (contexte, résumé, feuille de route) |
+| `settings.json`    | Réglages personnels de l'éditeur                        |
+
+Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
+
 ## Limites
 
 - Le hook n'est pas versionné par Git : relancez `sh deploy/install-hook.sh` après chaque `git clone`.
 - Le contrôle de longueur compte des lignes, pas la complexité.
 - La convention fixe peut ne pas convenir à un outil de test qui impose ses propres noms (non vérifié pour chaque outil).
+- Le thème s'installe à la main pour l'instant. La commande `megkit theme install` est prévue.
+- MEGKit détecte une modification, mais ne peut pas empêcher matériellement l'écriture d'un fichier.
+
+## Évolutions prévues
+
+1. Contrôles supplémentaires : lint, indentation, syntaxe, limite de lignes, TDD.
+2. Commandes `megkit` et `meg`, puis modules (IA, Terminaux, Thème, Tutorat, Transfert, Interface).
+3. Mises à jour sécurisées avec sauvegarde, tests et retour arrière.
+
+Le détail est dans la feuille de route du projet.
 
 ## Licence
 
