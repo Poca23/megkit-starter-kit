@@ -1,7 +1,7 @@
 {
   "name": "megkit-theme",
   "displayName": "MEGKit Theme",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publisher": "cnd-web-is-yours",
   "engines": {
     "vscode": "^1.80.0"
@@ -20,6 +20,16 @@
         "label": "MEGKit Light",
         "uiTheme": "vs",
         "path": "./themes/megkit-light.json"
+      },
+      {
+        "label": "MEGKit Accessible Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/megkit-accessible-dark.json"
+      },
+      {
+        "label": "MEGKit Accessible Light",
+        "uiTheme": "vs",
+        "path": "./themes/megkit-accessible-light.json"
       }
     ]
   }
