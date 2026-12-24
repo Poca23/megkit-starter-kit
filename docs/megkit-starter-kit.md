@@ -34,6 +34,8 @@ Après une modification voulue du CORE, examinez le diff puis lancez `python3 de
 
 **Les fichiers du CORE portent la mention « Cœur MEGKit : ne pas modifier ».**
 
+Chaque contrôle ajoute une ligne (date et résultat) au journal local `~/.megkit/journal.log`.
+
 ## Convention de nommage (obligatoire, fixe)
 
 Pour chaque fichier `<dossier_features>/<dossier>/<fichier>.<ext>`, le test est :

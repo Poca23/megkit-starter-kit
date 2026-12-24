@@ -1,8 +1,9 @@
 {
-  "deploy/check.py": "af1246a17f2efc83e0781069a0d226bd884a886dfc5c103fc44a5c04848aa377",
+  "deploy/check.py": "d6ade29ed46c26f0ba99692fccb61f56a426713cdc0d110251a555fe8094820d",
   "deploy/delimiteurs.py": "30c7215673a4120c1abf2c6cd7822dc009880a5f42646123abcbce156c014723",
   "deploy/empreintes.py": "72fb72eb910a940485a6fe2a8bc0acad6125f3f3b9d8b1a1fadc552d0b2a4858",
   "deploy/install-hook.sh": "5eb2289bebfb48fa8dda3a547abf9edc047b269fd6a5e738da28074c0f3d07db",
+  "deploy/journal.py": "bab8eeec013b1da509b1d8b57082317729c00bf52b55e81a737b05b62d9cc6b2",
   "deploy/pre-push": "a880d413f80e281984268e8578171c276f88db6f0b3ce76da635b0d081e1ff47",
   "deploy/style.py": "2015de5cccb71c030b1b17328dd05d337b7bd49a5fcbd4dc77a5ab6d8803ac13",
   "deploy/syntaxe.py": "400c1e893c918d7e7b6784cb549c80d90f72e8b37ff0917fcff3278d471ace2f",

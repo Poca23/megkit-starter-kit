@@ -1,10 +1,8 @@
 # Cœur MEGKit : ne pas modifier
-
 import json
 import os
 import subprocess
 import sys
-
 from pathlib import Path
 from syntaxe import verifier
 from delimiteurs import verifier_delimiteurs
@@ -13,6 +11,7 @@ from syntaxe_outils import verifier_outils
 from syntaxe_courantes import verifier_courantes
 from style import verifier_style
 from empreintes import verifier_empreintes
+from journal import journaliser
 
 os.chdir(Path(__file__).resolve().parent.parent)
 CFG = json.loads(Path("deploy/config.json").read_text(encoding="utf-8"))
@@ -79,7 +78,7 @@ def verifier_tests():
 
 
 def main():
-    ok = True
+    echecs = []
     for etape in (
         verifier_longueur,
         verifier_syntaxe,
@@ -91,9 +90,10 @@ def main():
         print(("OK     " if not erreur else "ÉCHEC  ") + etape.__name__)
         if erreur:
             print(f"\n{erreur}\n")
-            ok = False
-    print("\nDéploiement autorisé." if ok else "\nDéploiement BLOQUÉ.")
-    return 0 if ok else 1
+            echecs.append(etape.__name__)
+    print("\nDéploiement BLOQUÉ." if echecs else "\nDéploiement autorisé.")
+    journaliser(echecs)
+    return 1 if echecs else 0
 
 
 if __name__ == "__main__":
