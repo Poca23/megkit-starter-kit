@@ -20,13 +20,14 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 
 Si vous contournez la barrière 2 (`git push --no-verify`), la barrière 3 bloque quand même.
 
-Le script lance trois vérifications :
+Le script lance quatre vérifications :
 
-| Vérification              | Règle                                           |
-| ------------------------- | ----------------------------------------------- |
-| `verifier_longueur`       | Aucun fichier ne dépasse la limite de lignes    |
-| `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test |
-| `verifier_tests`          | La commande de tests réussit                    |
+| Vérification              | Règle                                                                                                          |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `verifier_longueur`       | Aucun fichier ne dépasse la limite de lignes                                                                   |
+| `verifier_syntaxe`        | Les fichiers `.py` des dossiers `sources` n'ont pas d'erreur de syntaxe (Python uniquement, sans les exécuter) |
+| `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test                                                                |
+| `verifier_tests`          | La commande de tests réussit                                                                                   |
 
 ## Convention de nommage (obligatoire, fixe)
 
@@ -52,14 +53,14 @@ Vous pouvez aussi partir du bouton **Use this template** de la page GitHub du d�
 
 ## Configuration
 
-| Clé                | Rôle                                      |
-| ------------------ | ----------------------------------------- |
-| `limite`           | Lignes maximum par fichier                |
-| `extensions`       | Extensions contrôlées                     |
-| `sources`          | Dossiers scannés pour la longueur         |
-| `dossier_features` | Dossier dont chaque fichier exige un test |
-| `dossier_tests`    | Dossier des tests                         |
-| `commande_tests`   | Commande qui lance tous les tests         |
+| Clé                | Rôle                                            |
+| ------------------ | ----------------------------------------------- |
+| `limite`           | Lignes maximum par fichier                      |
+| `extensions`       | Extensions contrôlées                           |
+| `sources`          | Dossiers scannés pour la longueur et la syntaxe |
+| `dossier_features` | Dossier dont chaque fichier exige un test       |
+| `dossier_tests`    | Dossier des tests                               |
+| `commande_tests`   | Commande qui lance tous les tests               |
 
 | Langage    | `extensions` | `dossier_features` | `commande_tests`       |
 | ---------- | ------------ | ------------------ | ---------------------- |
@@ -73,11 +74,12 @@ La CI fournie installe Python 3.14 (workflow « Barrière 3 - CI »). Pour un pr
 
 Chaque message donne le fichier, le pourquoi et la correction.
 
-| Message                     | Cause             | Correction                                              |
-| --------------------------- | ----------------- | ------------------------------------------------------- |
-| `… fait N lignes (max 100)` | Fichier trop long | Découpez-le                                             |
-| `… n'a pas de test`         | Test manquant     | Créez le fichier indiqué                                |
-| `Les tests échouent`        | Un test échoue    | Lancez la commande indiquée, corrigez la ligne signalée |
+| Message                                                             | Cause                | Correction                                               |
+| ------------------------------------------------------------------- | -------------------- | -------------------------------------------------------- |
+| `… fait N lignes (max 100)`                                         | Fichier trop long    | Découpez-le                                              |
+| `… n'a pas de test`                                                 | Test manquant        | Créez le fichier indiqué                                 |
+| `SyntaxError` ou `IndentationError`, avec fichier, ligne et extrait | Code Python invalide | Corrigez la syntaxe ou l'indentation à l'endroit indiqué |
+| `Les tests échouent`                                                | Un test échoue       | Lancez la commande indiquée, corrigez la ligne signalée  |
 
 ## Thèmes VS Code
 
@@ -138,7 +140,7 @@ Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
 
 ## Évolutions prévues
 
-1. Contrôles supplémentaires : lint, indentation, syntaxe, limite de lignes, TDD.
+1. Contrôles supplémentaires : lint, indentation et syntaxe des autres langages, limite de lignes, TDD.
 2. Commandes `megkit` et `meg`, puis modules (IA, Terminaux, Thème, Tutorat, Transfert, Interface).
 3. Mises à jour sécurisées avec sauvegarde, tests et retour arrière.
 
