@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from syntaxe import verifier
 from delimiteurs import verifier_delimiteurs
+from syntaxe_donnees import verifier_donnees
 
 os.chdir(Path(__file__).resolve().parent.parent)
 CFG = json.loads(Path("deploy/config.json").read_text(encoding="utf-8"))
@@ -32,7 +33,11 @@ def verifier_longueur():
 
 def verifier_syntaxe():
     for p in fichiers(CFG["sources"]):
-        erreur = verifier(p) if p.suffix == ".py" else verifier_delimiteurs(p)
+        erreur = (
+            verifier(p)
+            if p.suffix == ".py"
+            else (verifier_delimiteurs(p) or verifier_donnees(p))
+        )
         if erreur:
             return erreur
 
