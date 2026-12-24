@@ -92,6 +92,7 @@ Le dossier `megkit-theme/` contient **MEGKit Dark**, **MEGKit Light**, **MEGKit 
 | `megkit-theme/themes/megkit-accessible-light.json` | Thème clair accessible              |
 
 Les thèmes accessibles visent un contraste du texte d'au moins 7:1. Leur rendu selon les différents daltonismes n'a pas encore été testé par des personnes concernées.
+
 **Installation manuelle, dans l'ordre :**
 
 1. Copiez le dossier `megkit-theme/` dans `~/.vscode/extensions/` (Windows : `%USERPROFILE%\.vscode\extensions\`).
