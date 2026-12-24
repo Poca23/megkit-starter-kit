@@ -8,6 +8,7 @@ from syntaxe import verifier
 from delimiteurs import verifier_delimiteurs
 from syntaxe_donnees import verifier_donnees
 from syntaxe_outils import verifier_outils
+from syntaxe_courantes import verifier_courantes
 
 os.chdir(Path(__file__).resolve().parent.parent)
 CFG = json.loads(Path("deploy/config.json").read_text(encoding="utf-8"))
@@ -37,7 +38,12 @@ def verifier_syntaxe():
         erreur = (
             verifier(p)
             if p.suffix == ".py"
-            else (verifier_delimiteurs(p) or verifier_donnees(p) or verifier_outils(p))
+            else (
+                verifier_delimiteurs(p)
+                or verifier_donnees(p)
+                or verifier_outils(p)
+                or verifier_courantes(p)
+            )
         )
         if erreur:
             return erreur
