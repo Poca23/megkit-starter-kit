@@ -95,6 +95,24 @@ Le dossier `megkit-theme/` contient **MEGKit Dark** et **MEGKit Light**, en JSON
 2. Rechargez VS Code : `Ctrl+Shift+P`, puis `Developer: Reload Window`.
 3. Choisissez le thème : `Ctrl+K Ctrl+T`, puis **MEGKit Dark** ou **MEGKit Light**.
 
+### Mettre à jour le thème installé
+
+Après avoir modifié un thème, depuis la racine du dépôt, recopiez-le (les fichiers installés du même nom sont remplacés).
+
+Linux et macOS :
+
+```sh
+cp -r megkit-theme/. ~/.vscode/extensions/megkit-theme/
+```
+
+Windows (PowerShell) :
+
+```powershell
+Copy-Item -Recurse -Force megkit-theme\* "$env:USERPROFILE\.vscode\extensions\megkit-theme\"
+```
+
+Puis rechargez VS Code : `Ctrl+Shift+P`, `Developer: Reload Window`.
+
 Votre `settings.json` personnel n'est pas touché par cette installation. Il reste local et n'est pas versionné.
 
 ## Fichiers locaux, non versionnés
