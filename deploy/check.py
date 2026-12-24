@@ -9,6 +9,7 @@ from delimiteurs import verifier_delimiteurs
 from syntaxe_donnees import verifier_donnees
 from syntaxe_outils import verifier_outils
 from syntaxe_courantes import verifier_courantes
+from empreintes import verifier_empreintes
 
 os.chdir(Path(__file__).resolve().parent.parent)
 CFG = json.loads(Path("deploy/config.json").read_text(encoding="utf-8"))
@@ -81,6 +82,7 @@ def main():
         verifier_syntaxe,
         verifier_tests_presents,
         verifier_tests,
+        verifier_empreintes,
     ):
         erreur = etape()
         print(("OK     " if not erreur else "ÉCHEC  ") + etape.__name__)

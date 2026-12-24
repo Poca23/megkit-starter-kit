@@ -20,7 +20,7 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 
 Si vous contournez la barrière 2 (`git push --no-verify`), la barrière 3 bloque quand même.
 
-Le script lance quatre vérifications :
+Le script lance qcinq vérifications :
 
 | Vérification              | Règle                                                                                                                                   |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -28,6 +28,9 @@ Le script lance quatre vérifications :
 | `verifier_syntaxe`        | Python, JSON, XML, TOML ; délimiteurs ; PHP, JS, Shell et Go avec leurs outils ; erreurs courantes HTML, SQL et YAML (voir « Limites ») |
 | `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test                                                                                         |
 | `verifier_tests`          | La commande de tests réussit                                                                                                            |
+| `verifier_empreintes`     | Les fichiers du CORE correspondent à `deploy/empreintes.json` (`config.json` et `ci.yml` exclus)                                        |
+
+Après une modification voulue du CORE, examinez le diff puis lancez `python3 deploy/empreintes.py recalculer`. L'ancien registre est sauvegardé en `.bak`.
 
 ## Convention de nommage (obligatoire, fixe)
 
@@ -46,7 +49,7 @@ Exceptions : les fichiers `__init__` et `index` n'exigent pas de test.
 1. **Copiez** `deploy/` et `.github/workflows/ci.yml` à la racine du projet.
 2. **Éditez** `deploy/config.json` : extensions, dossiers, commande de tests (voir tableaux ci-dessous).
 3. **Installez le hook** : `sh deploy/install-hook.sh`
-4. **Vérifiez** : `python3 deploy/check.py` doit afficher quatre `OK`.
+4. **Vérifiez** : `python3 deploy/check.py` doit afficher cinq `OK`.
 5. **Commitez et poussez** : la CI s'exécute (onglet Actions du dépôt).
 
 Vous pouvez aussi partir du bouton **Use this template** de la page GitHub du dépôt : il crée un nouveau dépôt qui contient déjà ces fichiers. Faites ensuite les étapes 2 à 5.
@@ -146,7 +149,7 @@ Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
 
 ## Évolutions prévues
 
-1. - Contrôles supplémentaires : lint, indentation, TDD, empreintes du CORE.
+1. Contrôles supplémentaires : lint, indentation, TDD.
 2. Commandes `megkit` et `meg`, puis modules (IA, Terminaux, Thème, Tutorat, Transfert, Interface).
 3. Mises à jour sécurisées avec sauvegarde, tests et retour arrière.
 
