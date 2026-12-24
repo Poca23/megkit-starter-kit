@@ -4,11 +4,11 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 
 ## État actuel
 
-| Élément                                         | État                              |
-| ----------------------------------------------- | --------------------------------- |
-| Trois barrières (locale, pre-push, CI)          | Disponible                        |
-| Thèmes MEGKit Dark et Light (`megkit-theme/`)   | Disponible, installation manuelle |
-| Commandes `megkit` et `meg`, modules, interface | Prévu, pas encore livré           |
+| Élément                                                   | État                              |
+| --------------------------------------------------------- | --------------------------------- |
+| Trois barrières (locale, pre-push, CI)                    | Disponible                        |
+| Thèmes MEGKit Dark, Light et Accessible (`megkit-theme/`) | Disponible, installation manuelle |
+| Commandes `megkit` et `meg`, modules, interface           | Prévu, pas encore livré           |
 
 ## Ce que le kit vérifie
 
@@ -81,19 +81,22 @@ Chaque message donne le fichier, le pourquoi et la correction.
 
 ## Thèmes VS Code
 
-Le dossier `megkit-theme/` contient **MEGKit Dark** et **MEGKit Light**, en JSON strict (sans commentaires).
+Le dossier `megkit-theme/` contient **MEGKit Dark**, **MEGKit Light**, **MEGKit Accessible Dark** et **MEGKit Accessible Light**, en JSON strict (sans commentaires).
 
-| Fichier                                 | Rôle                              |
-| --------------------------------------- | --------------------------------- |
-| `megkit-theme/package.json`             | Déclare les deux thèmes à VS Code |
-| `megkit-theme/themes/megkit-dark.json`  | Thème sombre                      |
-| `megkit-theme/themes/megkit-light.json` | Thème clair                       |
+| Fichier                                            | Rôle                                |
+| -------------------------------------------------- | ----------------------------------- |
+| `megkit-theme/package.json`                        | Déclare les quatre thèmes à VS Code |
+| `megkit-theme/themes/megkit-dark.json`             | Thème sombre                        |
+| `megkit-theme/themes/megkit-light.json`            | Thème clair                         |
+| `megkit-theme/themes/megkit-accessible-dark.json`  | Thème sombre accessible             |
+| `megkit-theme/themes/megkit-accessible-light.json` | Thème clair accessible              |
 
+Les thèmes accessibles visent un contraste du texte d'au moins 7:1. Leur rendu selon les différents daltonismes n'a pas encore été testé par des personnes concernées.
 **Installation manuelle, dans l'ordre :**
 
 1. Copiez le dossier `megkit-theme/` dans `~/.vscode/extensions/` (Windows : `%USERPROFILE%\.vscode\extensions\`).
 2. Rechargez VS Code : `Ctrl+Shift+P`, puis `Developer: Reload Window`.
-3. Choisissez le thème : `Ctrl+K Ctrl+T`, puis **MEGKit Dark** ou **MEGKit Light**.
+3. Choisissez le thème : `Ctrl+K Ctrl+T`, puis l'un des quatre thèmes **MEGKit**.
 
 ### Mettre à jour le thème installé
 
