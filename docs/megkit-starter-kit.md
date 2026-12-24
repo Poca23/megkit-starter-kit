@@ -20,7 +20,7 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 
 Si vous contournez la barrière 2 (`git push --no-verify`), la barrière 3 bloque quand même.
 
-Le script lance qcinq vérifications :
+Le script lance cinq vérifications :
 
 | Vérification              | Règle                                                                                                                                                                             |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
