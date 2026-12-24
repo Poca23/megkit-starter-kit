@@ -1,4 +1,6 @@
 #!/bin/sh
+# Cœur MEGKit : ne pas modifier
+
 echo "Barrière 2 (hook Git) : vérification avant push..."
 python3 "$(git rev-parse --show-toplevel)/deploy/check.py" || {
   echo "Push refusé. Corrigez les erreurs ci-dessus puis relancez le push."

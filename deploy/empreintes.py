@@ -1,3 +1,5 @@
+# Cœur MEGKit : ne pas modifier
+
 import hashlib
 import json
 import sys

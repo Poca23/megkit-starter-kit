@@ -32,6 +32,8 @@ Le script lance cinq vérifications :
 
 Après une modification voulue du CORE, examinez le diff puis lancez `python3 deploy/empreintes.py recalculer`. L'ancien registre est sauvegardé en `.bak`.
 
+**Les fichiers du CORE portent la mention « Cœur MEGKit : ne pas modifier ».**
+
 ## Convention de nommage (obligatoire, fixe)
 
 Pour chaque fichier `<dossier_features>/<dossier>/<fichier>.<ext>`, le test est :

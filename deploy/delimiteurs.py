@@ -1,3 +1,5 @@
+# Cœur MEGKit : ne pas modifier
+
 import re
 from pathlib import Path
 

@@ -1,3 +1,5 @@
+# Cœur MEGKit : ne pas modifier
+
 import json
 import re
 import tomllib

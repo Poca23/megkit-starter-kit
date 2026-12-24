@@ -56,5 +56,14 @@ class TestEmpreintes(unittest.TestCase):
         self.assertEqual(manifeste.stat().st_mtime_ns, nouvel)
 
 
+class TestMarquage(unittest.TestCase):
+    def test_fichiers_core_marques(self):
+        deploy = Path(__file__).resolve().parent.parent / "deploy"
+        core = [*deploy.glob("*.py"), deploy / "pre-push", deploy / "install-hook.sh"]
+        for fichier in core:
+            debut = fichier.read_text(encoding="utf-8").splitlines()[:2]
+            self.assertIn("# Cœur MEGKit : ne pas modifier", debut, fichier.name)
+
+
 if __name__ == "__main__":
     unittest.main()

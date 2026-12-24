@@ -1,3 +1,5 @@
+# Cœur MEGKit : ne pas modifier
+
 import json
 import os
 import subprocess
