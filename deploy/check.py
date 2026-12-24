@@ -9,6 +9,7 @@ from delimiteurs import verifier_delimiteurs
 from syntaxe_donnees import verifier_donnees
 from syntaxe_outils import verifier_outils
 from syntaxe_courantes import verifier_courantes
+from style import verifier_style
 from empreintes import verifier_empreintes
 
 os.chdir(Path(__file__).resolve().parent.parent)
@@ -37,7 +38,7 @@ def verifier_longueur():
 def verifier_syntaxe():
     for p in fichiers(CFG["sources"]):
         erreur = (
-            verifier(p)
+            verifier(p) or verifier_style(p)
             if p.suffix == ".py"
             else (
                 verifier_delimiteurs(p)

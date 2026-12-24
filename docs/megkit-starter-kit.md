@@ -22,13 +22,13 @@ Si vous contournez la barrière 2 (`git push --no-verify`), la barrière 3 bloqu
 
 Le script lance qcinq vérifications :
 
-| Vérification              | Règle                                                                                                                                   |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `verifier_longueur`       | Aucun fichier ne dépasse la limite de lignes                                                                                            |
-| `verifier_syntaxe`        | Python, JSON, XML, TOML ; délimiteurs ; PHP, JS, Shell et Go avec leurs outils ; erreurs courantes HTML, SQL et YAML (voir « Limites ») |
-| `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test                                                                                         |
-| `verifier_tests`          | La commande de tests réussit                                                                                                            |
-| `verifier_empreintes`     | Les fichiers du CORE correspondent à `deploy/empreintes.json` (`config.json` et `ci.yml` exclus)                                        |
+| Vérification              | Règle                                                                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verifier_longueur`       | Aucun fichier ne dépasse la limite de lignes                                                                                                                                      |
+| `verifier_syntaxe`        | Python, JSON, XML, TOML ; délimiteurs ; PHP, JS, Shell et Go avec leurs outils ; erreurs courantes HTML, SQL et YAML (voir « Limites ») ; indentation et espaces finaux en Python |
+| `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test                                                                                                                                   |
+| `verifier_tests`          | La commande de tests réussit                                                                                                                                                      |
+| `verifier_empreintes`     | Les fichiers du CORE correspondent à `deploy/empreintes.json` (`config.json` et `ci.yml` exclus)                                                                                  |
 
 Après une modification voulue du CORE, examinez le diff puis lancez `python3 deploy/empreintes.py recalculer`. L'ancien registre est sauvegardé en `.bak`.
 
@@ -149,7 +149,7 @@ Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
 
 ## Évolutions prévues
 
-1. Contrôles supplémentaires : lint, indentation, TDD.
+1. Contrôles supplémentaires : lint complet, TDD.
 2. Commandes `megkit` et `meg`, puis modules (IA, Terminaux, Thème, Tutorat, Transfert, Interface).
 3. Mises à jour sécurisées avec sauvegarde, tests et retour arrière.
 

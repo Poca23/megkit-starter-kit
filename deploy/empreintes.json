@@ -1,9 +1,10 @@
 {
-  "deploy/check.py": "69b258164253499c761ecd2dba24286dc5656a85556ca46d536365155f65a8ea",
+  "deploy/check.py": "1224dd1e08239f53e96e93c8881c8eaad8814fd3169b21961591934b4025c739",
   "deploy/delimiteurs.py": "dc9a0b22fcfa950dff4e8b28f90cffd1cf7d9db601a0282057f2278eb096c347",
   "deploy/empreintes.py": "7a5a262515f4dd62bdb02c8cc7b41e2c80b4e4862e3de9ff7b6bd8f225da458d",
   "deploy/install-hook.sh": "44934403ea395bbf5673fadde58de2ba6a272e1468b783eba9c4e0bbd3ecf63e",
   "deploy/pre-push": "988f8476fc9af1d24b9f17f4107a28f506b5babace59da64884c1f9f24870188",
+  "deploy/style.py": "545cf6fe15ce31bc47def3dc9765f643d9426d6c940367b05ff840770235cf80",
   "deploy/syntaxe.py": "894d17c2e1f2b0fc3ed02d8e45be2be38340e4b81a482d63ce645e6f690e211c",
   "deploy/syntaxe_courantes.py": "deb7e7adb646479d6ddd5c103ba24d0e4082d6e19f17e4ca4c2a6b925ba58d5c",
   "deploy/syntaxe_donnees.py": "5bed1370cd9cfa8f235d4af128fe839b07490185b5694a9fac4231ed6580f886",
