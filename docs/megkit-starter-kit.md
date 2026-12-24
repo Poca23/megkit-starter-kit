@@ -22,12 +22,12 @@ Si vous contournez la barrière 2 (`git push --no-verify`), la barrière 3 bloqu
 
 Le script lance quatre vérifications :
 
-| Vérification              | Règle                                                                                                          |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `verifier_longueur`       | Aucun fichier ne dépasse la limite de lignes                                                                   |
-| `verifier_syntaxe`        | Les fichiers `.py` des dossiers `sources` n'ont pas d'erreur de syntaxe (Python uniquement, sans les exécuter) |
-| `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test                                                                |
-| `verifier_tests`          | La commande de tests réussit                                                                                   |
+| Vérification              | Règle                                                                                                                                        |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verifier_longueur`       | Aucun fichier ne dépasse la limite de lignes                                                                                                 |
+| `verifier_syntaxe`        | Syntaxe des fichiers `.py` ; délimiteurs `( ) [ ] { }` en JS, JSX, TS, TSX, Java, C#, C, C++, Go, Kotlin, PHP et CSS (sans exécuter le code) |
+| `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test                                                                                              |
+| `verifier_tests`          | La commande de tests réussit                                                                                                                 |
 
 ## Convention de nommage (obligatoire, fixe)
 
@@ -74,12 +74,13 @@ La CI fournie installe Python 3.14 (workflow « Barrière 3 - CI »). Pour un pr
 
 Chaque message donne le fichier, le pourquoi et la correction.
 
-| Message                                                             | Cause                | Correction                                               |
-| ------------------------------------------------------------------- | -------------------- | -------------------------------------------------------- |
-| `… fait N lignes (max 100)`                                         | Fichier trop long    | Découpez-le                                              |
-| `… n'a pas de test`                                                 | Test manquant        | Créez le fichier indiqué                                 |
-| `SyntaxError` ou `IndentationError`, avec fichier, ligne et extrait | Code Python invalide | Corrigez la syntaxe ou l'indentation à l'endroit indiqué |
-| `Les tests échouent`                                                | Un test échoue       | Lancez la commande indiquée, corrigez la ligne signalée  |
+| Message                                                             | Cause                       | Correction                                               |
+| ------------------------------------------------------------------- | --------------------------- | -------------------------------------------------------- |
+| `… fait N lignes (max 100)`                                         | Fichier trop long           | Découpez-le                                              |
+| `… n'a pas de test`                                                 | Test manquant               | Créez le fichier indiqué                                 |
+| `SyntaxError` ou `IndentationError`, avec fichier, ligne et extrait | Code Python invalide        | Corrigez la syntaxe ou l'indentation à l'endroit indiqué |
+| `Délimiteur : « … » mal placé` ou `non fermé`                       | `( ) [ ] { }` déséquilibrés | Vérifiez la ligne indiquée et celles qui précèdent       |
+| `Les tests échouent`                                                | Un test échoue              | Lancez la commande indiquée, corrigez la ligne signalée  |
 
 ## Thèmes VS Code
 
@@ -137,6 +138,7 @@ Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
 - La convention fixe peut ne pas convenir à un outil de test qui impose ses propres noms (non vérifié pour chaque outil).
 - Le thème s'installe à la main pour l'instant. La commande `megkit theme install` est prévue.
 - MEGKit détecte une modification, mais ne peut pas empêcher matériellement l'écriture d'un fichier.
+- Le contrôle des délimiteurs n'est pas une vérification complète de la syntaxe : de fausses alertes sont possibles (expressions régulières JS, texte JSX avec apostrophes, chaînes PHP sur plusieurs lignes). Ajoutez les extensions voulues dans `extensions`.
 
 ## Évolutions prévues
 
