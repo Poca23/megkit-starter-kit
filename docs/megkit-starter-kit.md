@@ -22,12 +22,12 @@ Si vous contournez la barrière 2 (`git push --no-verify`), la barrière 3 bloqu
 
 Le script lance quatre vérifications :
 
-| Vérification              | Règle                                                                                                                                                                    |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `verifier_longueur`       | Aucun fichier ne dépasse la limite de lignes                                                                                                                             |
-| `verifier_syntaxe`        | Syntaxe des fichiers `.py`, `.json`, `.xml` et `.toml` ; délimiteurs `( ) [ ] { }` en JS, JSX, TS, TSX, Java, C#, C, C++, Go, Kotlin, PHP et CSS (sans exécuter le code) |
-| `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test                                                                                                                          |
-| `verifier_tests`          | La commande de tests réussit                                                                                                                                             |
+| Vérification              | Règle                                                                                                                                   |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `verifier_longueur`       | Aucun fichier ne dépasse la limite de lignes                                                                                            |
+| `verifier_syntaxe`        | Python, JSON, XML, TOML ; délimiteurs ; PHP, JS, Shell et Go avec leurs outils ; erreurs courantes HTML, SQL et YAML (voir « Limites ») |
+| `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test                                                                                         |
+| `verifier_tests`          | La commande de tests réussit                                                                                                            |
 
 ## Convention de nommage (obligatoire, fixe)
 
@@ -41,12 +41,12 @@ Exceptions : les fichiers `__init__` et `index` n'exigent pas de test.
 
 ## Installation dans un projet
 
-**Prérequis** : Python 3 (le script n'a aucune dépendance), Git, un dépôt GitHub.
+**Prérequis** : Python 3.11 ou plus (le script n'a aucune dépendance), Git, un dépôt GitHub.
 
 1. **Copiez** `deploy/` et `.github/workflows/ci.yml` à la racine du projet.
 2. **Éditez** `deploy/config.json` : extensions, dossiers, commande de tests (voir tableaux ci-dessous).
 3. **Installez le hook** : `sh deploy/install-hook.sh`
-4. **Vérifiez** : `python3 deploy/check.py` doit afficher trois `OK`.
+4. **Vérifiez** : `python3 deploy/check.py` doit afficher quatre `OK`.
 5. **Commitez et poussez** : la CI s'exécute (onglet Actions du dépôt).
 
 Vous pouvez aussi partir du bouton **Use this template** de la page GitHub du dépôt : il crée un nouveau dépôt qui contient déjà ces fichiers. Faites ensuite les étapes 2 à 5.
@@ -146,7 +146,7 @@ Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
 
 ## Évolutions prévues
 
-1. Contrôles supplémentaires : lint, indentation et syntaxe des autres langages, limite de lignes, TDD.
+1. - Contrôles supplémentaires : lint, indentation, TDD, empreintes du CORE.
 2. Commandes `megkit` et `meg`, puis modules (IA, Terminaux, Thème, Tutorat, Transfert, Interface).
 3. Mises à jour sécurisées avec sauvegarde, tests et retour arrière.
 
