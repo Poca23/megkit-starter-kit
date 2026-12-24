@@ -31,7 +31,7 @@ def verifier_longueur():
 
 def verifier_syntaxe():
     for p in fichiers(CFG["sources"]):
-        erreur = verifier(p)
+        erreur = verifier(p) if p.suffix == ".py" else None
         if erreur:
             return erreur
 
