@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from syntaxe import verifier
+
 os.chdir(Path(__file__).resolve().parent.parent)
 CFG = json.loads(Path("deploy/config.json").read_text(encoding="utf-8"))
 IGNORES = {"__pycache__", "node_modules", ".git", "vendor", "target", "dist", "build"}
@@ -25,6 +27,13 @@ def verifier_longueur():
                 f"{p} fait {n} lignes (max {CFG['limite']}). Pourquoi : "
                 f"fichier trop long. Correction : découpez-le en deux."
             )
+
+
+def verifier_syntaxe():
+    for p in fichiers(CFG["sources"]):
+        erreur = verifier(p)
+        if erreur:
+            return erreur
 
 
 def verifier_tests_presents():
@@ -54,7 +63,12 @@ def verifier_tests():
 
 def main():
     ok = True
-    for etape in (verifier_longueur, verifier_tests_presents, verifier_tests):
+    for etape in (
+        verifier_longueur,
+        verifier_syntaxe,
+        verifier_tests_presents,
+        verifier_tests,
+    ):
         erreur = etape()
         print(("OK     " if not erreur else "ÉCHEC  ") + etape.__name__)
         if erreur:
