@@ -142,6 +142,7 @@ Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
 - Le contrôle des délimiteurs n'est pas une vérification complète de la syntaxe : de fausses alertes sont possibles (expressions régulières JS, texte JSX avec apostrophes, chaînes PHP sur plusieurs lignes). Ajoutez les extensions voulues dans `extensions`.
 - Le kit demande Python 3.11 ou plus (contrôle TOML). Les JSON avec commentaires (`tsconfig.json`, réglages VS Code) sont signalés en erreur s'ils sont contrôlés.
 - PHP, JS (`.js`), Shell et Go sont contrôlés avec `php`, `node`, `sh` ou `bash`, et `gofmt`. Si l'outil est absent, un `AVIS` s'affiche et le fichier n'est pas contrôlé par cet outil. Du JSX dans un fichier `.js` est signalé en erreur.
+- HTML, SQL et YAML : seules des erreurs courantes sont détectées (balises mal fermées, parenthèses ou guillemets SQL, tabulations d'indentation YAML). De fausses alertes sont possibles.
 
 ## Évolutions prévues
 
