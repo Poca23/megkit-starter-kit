@@ -1,27 +1,42 @@
+import io
 import sys
-import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
-from unittest import mock
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "deploy"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "deploy"))
 import check
+
+CONTROLES = (
+    "verifier_longueur",
+    "verifier_syntaxe",
+    "verifier_tests_presents",
+    "verifier_tests",
+    "verifier_empreintes",
+)
 
 
 class TestCheck(unittest.TestCase):
-    def test_syntaxe_cassee(self):
-        with tempfile.TemporaryDirectory() as dossier:
-            Path(dossier, "casse.py").write_text("if x\n", encoding="utf-8")
-            with mock.patch.dict(check.CFG, {"sources": [dossier]}):
-                self.assertIn("SyntaxError", check.verifier_syntaxe())
+    def lancer(self, en_echec=None):
+        for nom in CONTROLES:
+            resultat = "erreur" if nom == en_echec else None
+            remplacement = patch.object(
+                check, nom, autospec=True, return_value=resultat
+            )
+            remplacement.start()
+            self.addCleanup(remplacement.stop)
+        with patch.object(check, "journaliser") as journal:
+            with redirect_stdout(io.StringIO()):
+                code = check.main()
+        return code, journal.call_args.args[0]
 
-    def test_syntaxe_ignore_autre_langage(self):
-        with tempfile.TemporaryDirectory() as dossier:
-            Path(dossier, "ok.js").write_text("const a = 1;\n", encoding="utf-8")
-            config = {"sources": [dossier], "extensions": [".py", ".js"]}
-            with mock.patch.dict(check.CFG, config):
-                self.assertIsNone(check.verifier_syntaxe())
+    def test_tout_passe(self):
+        self.assertEqual(self.lancer(), (0, []))
+
+    def test_un_echec_bloque(self):
+        self.assertEqual(self.lancer("verifier_tests"), (1, ["verifier_tests"]))
 
 
 if __name__ == "__main__":

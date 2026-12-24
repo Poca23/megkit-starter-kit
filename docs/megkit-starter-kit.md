@@ -35,6 +35,10 @@ Après une modification voulue du CORE, examinez le diff puis lancez `python3 de
 **Les fichiers du CORE portent la mention « Cœur MEGKit : ne pas modifier ».**
 
 Chaque contrôle ajoute une ligne (date et résultat) au journal local `~/.megkit/journal.log`.
+Pour lire les 20 dernières lignes :
+
+- Linux et macOS : `tail -n 20 ~/.megkit/journal.log`
+- Windows (PowerShell) : `Get-Content $HOME\.megkit\journal.log -Tail 20 -Encoding utf8`
 
 ## Convention de nommage (obligatoire, fixe)
 
@@ -153,9 +157,8 @@ Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
 
 ## Évolutions prévues
 
-1. Contrôles supplémentaires : lint complet, TDD.
-2. Commandes `megkit` et `meg`, puis modules (IA, Terminaux, Thème, Tutorat, Transfert, Interface).
-3. Mises à jour sécurisées avec sauvegarde, tests et retour arrière.
+1. Commandes `megkit` et `meg`, puis modules (IA, Terminaux, Thème, Tutorat, Transfert, Interface).
+2. Mises à jour sécurisées avec sauvegarde, tests et retour arrière.
 
 Le détail est dans la feuille de route du projet.
 
