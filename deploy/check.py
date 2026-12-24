@@ -2,9 +2,10 @@ import json
 import os
 import subprocess
 import sys
-from pathlib import Path
 
+from pathlib import Path
 from syntaxe import verifier
+from delimiteurs import verifier_delimiteurs
 
 os.chdir(Path(__file__).resolve().parent.parent)
 CFG = json.loads(Path("deploy/config.json").read_text(encoding="utf-8"))
@@ -31,7 +32,7 @@ def verifier_longueur():
 
 def verifier_syntaxe():
     for p in fichiers(CFG["sources"]):
-        erreur = verifier(p) if p.suffix == ".py" else None
+        erreur = verifier(p) if p.suffix == ".py" else verifier_delimiteurs(p)
         if erreur:
             return erreur
 
