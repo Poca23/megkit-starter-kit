@@ -6,21 +6,37 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.features.status import status
-from app.features.workspace import add, list_workspaces
-from app.features.remove import remove
-from app.features.open import open_workspace
 from app.features.create import create
-from app.features.replace import replace
 from app.features.edit import edit
+from app.features.open import open_workspace
+from app.features.remove import remove
+from app.features.replace import replace
+from app.features.run import run as run_terminal
+from app.features.status import status
+from app.features.terminals import generate as generate_terminals
+from app.features.tree import show_tree
+from app.features.workspace import add, list_workspaces
 
-USAGE = "Usage : python3 app/megkit.py status | workspace list | workspace add|create|open|remove <dossier> | workspace replace <ancien> <nouveau> | workspace edit <dossier> <nom>"
+USAGE = (
+    "Usage : megkit status | tree | terminals generate|run <nom|all> [--shell] | "
+    "workspace list | workspace add|create|open|remove <dossier> | "
+    "workspace replace <ancien> <nouveau> | workspace edit <dossier> <nom>"
+)
 
 
 def main(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments == ["status"]:
         return status()
+    if arguments == ["tree"]:
+        return show_tree()
+    if arguments == ["terminals", "generate"]:
+        return generate_terminals()
+    if len(arguments) in (3, 4) and arguments[:2] == ["terminals", "run"]:
+        shell = arguments[-1] == "--shell"
+        if len(arguments) == 4 and not shell:
+            return 2
+        return run_terminal(arguments[2], shell=shell)
     if len(arguments) == 3 and arguments[:2] == ["workspace", "add"]:
         return add(arguments[2])
     if arguments == ["workspace", "list"]:

@@ -4,17 +4,21 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 
 ## État actuel
 
-| Élément                                                                           | État                              |
-| --------------------------------------------------------------------------------- | --------------------------------- |
-| Trois barrières (locale, pre-push, CI)                                            | Disponible                        |
-| Thèmes MEGKit Dark, Light et Accessible (`megkit-theme/`)                         | Disponible, installation manuelle |
-| Commande status (`python3 app/megkit.py status`, depuis la racine du projet)      | Disponible, lecture seule         |
-| Commandes workspace add et list (`python3 app/megkit.py workspace …`)             | Disponible, registre local        |
-| Commande workspace remove (`python3 app/megkit.py workspace remove <dossier>`)    | Disponible, dossier conservé      |
-| Commande workspace open (`python3 app/megkit.py workspace open <dossier>`)        | Disponible, VS Code requis        |
-| Commandes workspace create, replace et edit (`python3 app/megkit.py workspace …`) | Disponible, confirmation requise  |
-| Commandes courtes megkit et meg (pipx install --editable .)                       | Disponible depuis le dépôt cloné  |
-| Modules, interface                                                                | Prévu, pas encore livré           |
+| Élément                                                                           | État                                            |
+| --------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Trois barrières (locale, pre-push, CI)                                            | Disponible                                      |
+| Thèmes MEGKit Dark, Light et Accessible (`megkit-theme/`)                         | Disponible, installation manuelle               |
+| Commande status (`python3 app/megkit.py status`, depuis la racine du projet)      | Disponible, lecture seule                       |
+| Commandes workspace add et list (`python3 app/megkit.py workspace …`)             | Disponible, registre local                      |
+| Commande workspace remove (`python3 app/megkit.py workspace remove <dossier>`)    | Disponible, dossier conservé                    |
+| Commande workspace open (`python3 app/megkit.py workspace open <dossier>`)        | Disponible, VS Code requis                      |
+| Commandes workspace create, replace et edit (`python3 app/megkit.py workspace …`) | Disponible, confirmation requise                |
+| Commandes courtes megkit et meg (pipx install --editable .)                       | Disponible depuis le dépôt cloné                |
+| Terminaux VS Code (megkit terminals generate, depuis la racine du projet)         | Génération locale, confirmation requise         |
+| Commande tree (`megkit tree`)                                                     | Disponible, lecture seule                       |
+| Relance des terminaux (`megkit terminals run <nom ou all>`)                       | Disponible, depuis la racine du projet          |
+| Tout relancer dans VS Code (`Ctrl+Shift+B`, `Cmd+Shift+B` sur macOS)              | Arbre, Infos, Git et Tests ; Shell reste ouvert |
+| Modules, interface                                                                | Prévu, pas encore livré                         |
 
 ## Ce que le kit vérifie
 
@@ -146,8 +150,10 @@ Votre `settings.json` personnel n'est pas touché par cette installation. Il res
 | ------------------ | ------------------------------------------------------- |
 | `perso/`           | Notes personnelles (contexte, résumé, feuille de route) |
 | `settings.json`    | Réglages personnels de l'éditeur                        |
+| .vscode/           | Tâches de terminaux générées localement                 |
 
 Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
+`terminals.json` reste versionnable et transférable avec le projet.
 
 ## Limites
 
@@ -163,7 +169,7 @@ Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
 
 ## Évolutions prévues
 
-1. Commandes `megkit` et `meg`, puis modules (IA, Terminaux, Thème, Tutorat, Transfert, Interface).
+1. Modules IA, Thème, Tutorat, Transfert et Interface.
 2. Mises à jour sécurisées avec sauvegarde, tests et retour arrière.
 
 Le détail est dans la feuille de route du projet.

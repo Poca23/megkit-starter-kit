@@ -1,0 +1,56 @@
+"""Build VS Code tasks for configured MEGKit terminals."""
+
+DEFAULT_CONFIG = {
+    "version": 1,
+    "terminals": ["Arbre", "Infos", "Git", "Tests", "Shell"],
+}
+HEADER = "// Généré, ne pas modifier à la main"
+NAMES = ("Arbre", "Infos", "Git", "Shell", "Tests")
+
+
+def is_valid(config):
+    names = config.get("terminals") if isinstance(config, dict) else None
+    return (
+        isinstance(config, dict)
+        and set(config) == {"version", "terminals"}
+        and config["version"] == 1
+        and isinstance(names, list)
+        and all(isinstance(name, str) for name in names)
+        and len(names) == len(set(names))
+        and set(names) <= set(NAMES)
+    )
+
+
+def build_tasks(config, platform=None):
+    names = config["terminals"]
+    tasks = []
+    for name in names:
+        tasks.append(
+            {
+                "label": f"MEGKit — {name}",
+                "type": "process",
+                "command": "megkit",
+                "args": ["terminals", "run", name],
+                "runOptions": {
+                    "runOn": "folderOpen",
+                    "instancePolicy": "terminateOldest",
+                },
+                "presentation": {
+                    "panel": "dedicated",
+                    "reveal": "always",
+                    "focus": True,
+                    "close": False,
+                    "clear": True,
+                },
+                "problemMatcher": [],
+            }
+        )
+    tasks.append(
+        {
+            "label": "MEGKit — Tout relancer",
+            "dependsOn": [f"MEGKit — {name}" for name in names if name != "Shell"],
+            "dependsOrder": "parallel",
+            "group": {"kind": "build", "isDefault": True},
+        }
+    )
+    return {"version": "2.0.0", "tasks": tasks}

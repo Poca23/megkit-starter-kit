@@ -5,3 +5,5 @@ build/
 
 perso
 settings.json
+
+.vscode/

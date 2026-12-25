@@ -1,0 +1,4 @@
+{
+  "version": 1,
+  "terminals": ["Arbre", "Infos", "Git", "Tests", "Shell"]
+}
