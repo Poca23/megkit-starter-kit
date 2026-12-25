@@ -55,6 +55,24 @@ class TasksTests(unittest.TestCase):
         for color in colors:
             self.assertTrue(color.startswith("terminal.ansi"))
 
+    def test_service_tasks_have_unique_icons_and_are_not_auto_started_or_in_build(self):
+        config = {
+            "version": 1,
+            "terminals": ["Serveur", "Base de données"],
+            "commands": {
+                "Serveur": "python3 -m http.server",
+                "Base de données": "db start",
+            },
+        }
+        tasks = build_tasks(config, "linux")["tasks"]
+        self.assertEqual(
+            [task["icon"]["color"] for task in tasks[:-1]],
+            ["terminal.ansiRed", "terminal.ansiWhite"],
+        )
+        for task in tasks[:-1]:
+            self.assertNotIn("runOn", task["runOptions"])
+        self.assertEqual(tasks[-1]["dependsOn"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

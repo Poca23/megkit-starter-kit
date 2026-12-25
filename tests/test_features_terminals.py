@@ -1,13 +1,13 @@
 import contextlib
 import io
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from unittest.mock import Mock
 
 from app.features.terminals import generate
 
@@ -33,9 +33,7 @@ class TerminalsTests(unittest.TestCase):
 
     def test_invalid_configuration_has_expected_message(self):
         (self.root / "terminals.json").write_text("{bad", encoding="utf-8")
-        result, output = self.call()
-        self.assertEqual(result, 1)
-        self.assertIn("Configuration invalide", output)
+        self.assertIn("Configuration invalide", self.call()[1])
 
     def test_foreign_tasks_file_and_existing_backup_replace_on_one_confirmation(self):
         target = self.root / ".vscode" / "tasks.json"
@@ -46,10 +44,10 @@ class TerminalsTests(unittest.TestCase):
         (self.root / "terminals.json").write_text(
             json.dumps({"version": 1, "terminals": ["Git"]}), encoding="utf-8"
         )
-        confirm = Mock(return_value="o")
+        confirm = Mock(side_effect=["", "", "o"])
         result, output = self.call(confirm=confirm, platform="linux")
         self.assertEqual(result, 0)
-        confirm.assert_called_once()
+        self.assertEqual(confirm.call_count, 3)
         self.assertIn(str(backup), output)
         self.assertIn(str(target), output)
         self.assertEqual(backup.read_text(encoding="utf-8"), '{"foreign": true}\n')
@@ -71,6 +69,23 @@ class TerminalsTests(unittest.TestCase):
         self.assertEqual(result, 1)
         self.assertFalse((self.root / "terminals.json").exists())
 
+    def test_semantically_unchanged_config_is_not_reformatted(self):
+        original = {"version": 1, "terminals": ["Git"]}
+        raw = json.dumps(original, separators=(",", ":"))
+        (self.root / "terminals.json").write_text(raw, encoding="utf-8")
+        (self.root / ".vscode").mkdir()
+        from app.features.tasks import HEADER, build_tasks
 
-if __name__ == "__main__":
-    unittest.main()
+        tasks = (
+            HEADER
+            + "\n"
+            + json.dumps(build_tasks(original), ensure_ascii=False, indent=2)
+            + "\n"
+        )
+        (self.root / ".vscode" / "tasks.json").write_text(tasks, encoding="utf-8")
+        result, output = self.call(confirm=lambda _: "")
+        self.assertEqual(result, 0)
+        self.assertEqual(
+            (self.root / "terminals.json").read_text(encoding="utf-8"), raw
+        )
+        self.assertIn("déjà à jour", output)

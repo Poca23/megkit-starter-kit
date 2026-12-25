@@ -1,66 +1,64 @@
-"""Generate VS Code tasks after a single, explicit confirmation."""
+"""Generate VS Code tasks and collect optional service commands."""
 
 import json
 import sys
 from pathlib import Path
 
 from app.features.tasks import DEFAULT_CONFIG, HEADER, build_tasks, is_valid
+from app.features.terminal_files import confirm_and_write
+from app.features.terminal_services import collect_services
 
 
 def generate(root=None, confirm=None, platform=sys.platform):
-    root = Path(root or Path.cwd())
-    confirm = confirm or input
-    config_file = root / "terminals.json"
-    target = root / ".vscode" / "tasks.json"
+    root, confirm = Path(root or Path.cwd()), confirm or input
+    config_file, target = root / "terminals.json", root / ".vscode" / "tasks.json"
     has_config = config_file.exists()
-    if has_config:
-        try:
-            config = json.loads(config_file.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            print("Configuration invalide")
-            return 1
-        if not is_valid(config):
-            print("Configuration invalide")
-            return 1
-        if "Tests" not in config["terminals"]:
-            print(
-                'Ancienne configuration : ajoutez "Tests" à la liste "terminals" '
-                "dans terminals.json."
-            )
-    else:
-        config = DEFAULT_CONFIG
-    content = (
+    try:
+        config = (
+            json.loads(config_file.read_text(encoding="utf-8"))
+            if has_config
+            else dict(DEFAULT_CONFIG)
+        )
+    except (OSError, ValueError):
+        print("Configuration invalide")
+        return 1
+    if not is_valid(config):
+        print("Configuration invalide")
+        return 1
+    config = {
+        **config,
+        "terminals": list(config["terminals"]),
+        "commands": dict(config.get("commands", {})),
+    }
+    if has_config and "Tests" not in config["terminals"]:
+        print(
+            'Ancienne configuration : ajoutez "Tests" à la liste "terminals" dans terminals.json.'
+        )
+    if not collect_services(config, confirm):
+        return 1
+    print(
+        "Attention : terminals.json est versionné ; ne mettez aucun mot de passe dans une commande."
+    )
+    config_text = json.dumps(config, ensure_ascii=False, indent=2) + "\n"
+    tasks_text = (
         HEADER
         + "\n"
         + json.dumps(build_tasks(config, platform), ensure_ascii=False, indent=2)
         + "\n"
     )
-    if target.exists() and target.read_text(encoding="utf-8") == content:
-        print("Les terminaux sont déjà à jour.")
-        return 0
-    written = []
-    if not has_config:
-        written.append(config_file)
-    if target.exists():
-        written.append(target.with_suffix(target.suffix + ".bak"))
-    written.append(target)
-    print("Fichiers qui seront écrits : " + ", ".join(str(path) for path in written))
-    try:
-        answer = confirm("Confirmer ? (o/N) ")
-    except EOFError:
-        answer = ""
-    if answer.strip().lower() != "o":
-        print("Annulé : aucune écriture.")
-        return 1
-    if target.exists():
-        backup = target.with_suffix(target.suffix + ".bak")
-        backup.write_text(target.read_text(encoding="utf-8"), encoding="utf-8")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if not has_config:
-        config_file.write_text(
-            json.dumps(DEFAULT_CONFIG, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-    target.write_text(content, encoding="utf-8")
-    print("Terminaux générés. Modifiez terminals.json pour choisir les terminaux.")
-    return 0
+    config_changed = (
+        not has_config or json.loads(config_file.read_text(encoding="utf-8")) != config
+    )
+    tasks_changed = (
+        not target.exists() or target.read_text(encoding="utf-8") != tasks_text
+    )
+    return confirm_and_write(
+        config_file,
+        target,
+        config_changed,
+        tasks_changed,
+        config_text,
+        tasks_text,
+        has_config,
+        confirm,
+    )

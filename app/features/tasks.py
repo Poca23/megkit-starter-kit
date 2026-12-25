@@ -11,53 +11,60 @@ ICONS = {
     "Git": ("source-control", "terminal.ansiYellow"),
     "Shell": ("terminal", "terminal.ansiMagenta"),
     "Tests": ("beaker", "terminal.ansiGreen"),
+    "Serveur": ("server", "terminal.ansiRed"),
+    "Base de données": ("database", "terminal.ansiWhite"),
 }
+SERVICES = ("Serveur", "Base de données")
 NAMES = tuple(ICONS)
 
 
 def is_valid(config):
     names = config.get("terminals") if isinstance(config, dict) else None
+    commands = config.get("commands", {}) if isinstance(config, dict) else None
     return (
         isinstance(config, dict)
-        and set(config) == {"version", "terminals"}
+        and set(config) <= {"version", "terminals", "commands"}
+        and {"version", "terminals"} <= set(config)
         and config["version"] == 1
         and isinstance(names, list)
         and all(isinstance(name, str) for name in names)
         and len(names) == len(set(names))
         and set(names) <= set(NAMES)
+        and isinstance(commands, dict)
+        and set(commands) <= set(SERVICES)
+        and all(isinstance(command, str) for command in commands.values())
     )
 
 
 def build_tasks(config, platform=None):
-    names = config["terminals"]
-    tasks = []
+    names, tasks = config["terminals"], []
     for name in names:
         icon, color = ICONS[name]
-        tasks.append(
-            {
-                "label": f"MEGKit — {name}",
-                "type": "process",
-                "command": "megkit",
-                "args": ["terminals", "run", name],
-                "icon": {"id": icon, "color": color},
-                "runOptions": {
-                    "runOn": "folderOpen",
-                    "instancePolicy": "terminateOldest",
-                },
-                "presentation": {
-                    "panel": "dedicated",
-                    "reveal": "always",
-                    "focus": True,
-                    "close": False,
-                    "clear": True,
-                },
-                "problemMatcher": [],
-            }
-        )
+        task = {
+            "label": f"MEGKit — {name}",
+            "type": "process",
+            "command": "megkit",
+            "args": ["terminals", "run", name],
+            "icon": {"id": icon, "color": color},
+            "runOptions": {"instancePolicy": "terminateOldest"},
+            "presentation": {
+                "panel": "dedicated",
+                "reveal": "always",
+                "focus": True,
+                "close": False,
+                "clear": True,
+            },
+            "problemMatcher": [],
+        }
+        if name not in SERVICES:
+            task["runOptions"]["runOn"] = "folderOpen"
+        tasks.append(task)
     tasks.append(
         {
             "label": "MEGKit — Tout relancer",
-            "dependsOn": [f"MEGKit — {name}" for name in names if name != "Shell"],
+            "dependsOn": [
+                f"MEGKit — {name}" for name in names if name not in ("Shell", *SERVICES)
+            ],
             "dependsOrder": "parallel",
             "group": {"kind": "build", "isDefault": True},
         }
