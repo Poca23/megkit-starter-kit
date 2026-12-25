@@ -9,6 +9,7 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 | Trois barrières (locale, pre-push, CI)                                       | Disponible                        |
 | Thèmes MEGKit Dark, Light et Accessible (`megkit-theme/`)                    | Disponible, installation manuelle |
 | Commande status (`python3 app/megkit.py status`, depuis la racine du projet) | Disponible, lecture seule         |
+| Commandes workspace add et list (`python3 app/megkit.py workspace …`)        | Disponible, registre local        |
 | Commandes `megkit` et `meg`, modules, interface                              | Prévu, pas encore livré           |
 
 ## Ce que le kit vérifie

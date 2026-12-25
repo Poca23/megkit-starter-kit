@@ -7,13 +7,22 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.features.status import status
+from app.features.workspace import add, list_workspaces
+
+USAGE = (
+    "Usage : python3 app/megkit.py status | workspace add <dossier> | workspace list"
+)
 
 
 def main(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments == ["status"]:
         return status()
-    print("Usage : python3 app/megkit.py status")
+    if len(arguments) == 3 and arguments[:2] == ["workspace", "add"]:
+        return add(arguments[2])
+    if arguments == ["workspace", "list"]:
+        return list_workspaces()
+    print(USAGE)
     return 2
 
 
