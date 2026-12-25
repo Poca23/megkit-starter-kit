@@ -18,6 +18,7 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 | Commande tree (`megkit tree`)                                                     | Disponible, lecture seule                       |
 | Relance des terminaux (`megkit terminals run <nom ou all>`)                       | Disponible, depuis la racine du projet          |
 | Tout relancer dans VS Code (`Ctrl+Shift+B`, `Cmd+Shift+B` sur macOS)              | Arbre, Infos, Git et Tests ; Shell reste ouvert |
+| Icônes colorées des terminaux VS Code                                             | Couleurs du thème actif                         |
 | Modules, interface                                                                | Prévu, pas encore livré                         |
 
 ## Ce que le kit vérifie

@@ -5,7 +5,14 @@ DEFAULT_CONFIG = {
     "terminals": ["Arbre", "Infos", "Git", "Tests", "Shell"],
 }
 HEADER = "// Généré, ne pas modifier à la main"
-NAMES = ("Arbre", "Infos", "Git", "Shell", "Tests")
+ICONS = {
+    "Arbre": ("list-tree", "terminal.ansiBlue"),
+    "Infos": ("info", "terminal.ansiCyan"),
+    "Git": ("source-control", "terminal.ansiYellow"),
+    "Shell": ("terminal", "terminal.ansiMagenta"),
+    "Tests": ("beaker", "terminal.ansiGreen"),
+}
+NAMES = tuple(ICONS)
 
 
 def is_valid(config):
@@ -25,12 +32,14 @@ def build_tasks(config, platform=None):
     names = config["terminals"]
     tasks = []
     for name in names:
+        icon, color = ICONS[name]
         tasks.append(
             {
                 "label": f"MEGKit — {name}",
                 "type": "process",
                 "command": "megkit",
                 "args": ["terminals", "run", name],
+                "icon": {"id": icon, "color": color},
                 "runOptions": {
                     "runOn": "folderOpen",
                     "instancePolicy": "terminateOldest",

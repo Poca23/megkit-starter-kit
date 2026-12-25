@@ -48,6 +48,13 @@ class TasksTests(unittest.TestCase):
             name = task["label"].split("— ")[1]
             self.assertEqual(task["args"], ["terminals", "run", name])
 
+    def test_each_terminal_has_its_own_color(self):
+        tasks = build_tasks(DEFAULT_CONFIG, "linux")["tasks"][:-1]
+        colors = [task["icon"]["color"] for task in tasks]
+        self.assertEqual(len(set(colors)), len(tasks))
+        for color in colors:
+            self.assertTrue(color.startswith("terminal.ansi"))
+
 
 if __name__ == "__main__":
     unittest.main()
