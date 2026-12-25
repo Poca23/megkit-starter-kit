@@ -10,8 +10,11 @@ from app.features.status import status
 from app.features.workspace import add, list_workspaces
 from app.features.remove import remove
 from app.features.open import open_workspace
+from app.features.create import create
+from app.features.replace import replace
+from app.features.edit import edit
 
-USAGE = "Usage : python3 app/megkit.py status | workspace list | workspace add|open|remove <dossier>"
+USAGE = "Usage : python3 app/megkit.py status | workspace list | workspace add|create|open|remove <dossier> | workspace replace <ancien> <nouveau> | workspace edit <dossier> <nom>"
 
 
 def main(argv=None):
@@ -26,6 +29,12 @@ def main(argv=None):
         return remove(arguments[2])
     if len(arguments) == 3 and arguments[:2] == ["workspace", "open"]:
         return open_workspace(arguments[2])
+    if len(arguments) == 3 and arguments[:2] == ["workspace", "create"]:
+        return create(arguments[2])
+    if len(arguments) == 4 and arguments[:2] == ["workspace", "replace"]:
+        return replace(arguments[2], arguments[3])
+    if len(arguments) == 4 and arguments[:2] == ["workspace", "edit"]:
+        return edit(arguments[2], arguments[3])
     print(USAGE)
     return 2
 

@@ -4,15 +4,16 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 
 ## État actuel
 
-| Élément                                                                        | État                              |
-| ------------------------------------------------------------------------------ | --------------------------------- |
-| Trois barrières (locale, pre-push, CI)                                         | Disponible                        |
-| Thèmes MEGKit Dark, Light et Accessible (`megkit-theme/`)                      | Disponible, installation manuelle |
-| Commande status (`python3 app/megkit.py status`, depuis la racine du projet)   | Disponible, lecture seule         |
-| Commandes workspace add et list (`python3 app/megkit.py workspace …`)          | Disponible, registre local        |
-| Commande workspace remove (`python3 app/megkit.py workspace remove <dossier>`) | Disponible, dossier conservé      |
-| Commande workspace open (`python3 app/megkit.py workspace open <dossier>`)     | Disponible, VS Code requis        |
-| Commandes `megkit` et `meg`, modules, interface                                | Prévu, pas encore livré           |
+| Élément                                                                           | État                              |
+| --------------------------------------------------------------------------------- | --------------------------------- |
+| Trois barrières (locale, pre-push, CI)                                            | Disponible                        |
+| Thèmes MEGKit Dark, Light et Accessible (`megkit-theme/`)                         | Disponible, installation manuelle |
+| Commande status (`python3 app/megkit.py status`, depuis la racine du projet)      | Disponible, lecture seule         |
+| Commandes workspace add et list (`python3 app/megkit.py workspace …`)             | Disponible, registre local        |
+| Commande workspace remove (`python3 app/megkit.py workspace remove <dossier>`)    | Disponible, dossier conservé      |
+| Commande workspace open (`python3 app/megkit.py workspace open <dossier>`)        | Disponible, VS Code requis        |
+| Commandes workspace create, replace et edit (`python3 app/megkit.py workspace …`) | Disponible, confirmation requise  |
+| Commandes `megkit` et `meg`, modules, interface                                   | Prévu, pas encore livré           |
 
 ## Ce que le kit vérifie
 
