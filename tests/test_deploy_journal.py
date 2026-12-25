@@ -16,6 +16,8 @@ class TestJournal(unittest.TestCase):
             journaliser(["verifier_tests"], fichier)
             lignes = fichier.read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(lignes), 2)
+        projet = Path(__file__).resolve().parents[1].name
+        self.assertIn(f" {projet} ", lignes[0])
         self.assertTrue(lignes[0].endswith(" OK"))
         self.assertTrue(lignes[1].endswith(" ÉCHEC verifier_tests"))
 

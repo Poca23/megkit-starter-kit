@@ -34,7 +34,7 @@ Après une modification voulue du CORE, examinez le diff puis lancez `python3 de
 
 **Les fichiers du CORE portent la mention « Cœur MEGKit : ne pas modifier ».**
 
-Chaque contrôle ajoute une ligne (date et résultat) au journal local `~/.megkit/journal.log`.
+Chaque contrôle ajoute une ligne (date, projet et résultat) au journal local `~/.megkit/journal.log`.
 Pour lire les 20 dernières lignes :
 
 - Linux et macOS : `tail -n 20 ~/.megkit/journal.log`
