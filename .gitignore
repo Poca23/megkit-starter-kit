@@ -1,5 +1,7 @@
 __pycache__/
 /deploy/*.bak
+build/
+*.egg-info/
 
 perso
 settings.json

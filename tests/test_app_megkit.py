@@ -3,6 +3,8 @@ import io
 import sys
 import tempfile
 import unittest
+import tomllib
+
 from pathlib import Path
 from unittest.mock import patch
 
@@ -30,6 +32,15 @@ class MegkitEntryPointTests(unittest.TestCase):
                 self.assertEqual(main(["workspace", "list"]), 0)
             self.assertTrue((home / ".megkit" / "workspaces.json").is_file())
             self.assertIn(home.name, output.getvalue())
+
+    def test_short_commands_are_declared(self):
+        with (Path(__file__).resolve().parents[1] / "pyproject.toml").open(
+            "rb"
+        ) as file:
+            scripts = tomllib.load(file)["project"]["scripts"]
+        self.assertEqual(
+            scripts, {"megkit": "app.megkit:main", "meg": "app.megkit:main"}
+        )
 
 
 if __name__ == "__main__":

@@ -13,7 +13,8 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 | Commande workspace remove (`python3 app/megkit.py workspace remove <dossier>`)    | Disponible, dossier conservé      |
 | Commande workspace open (`python3 app/megkit.py workspace open <dossier>`)        | Disponible, VS Code requis        |
 | Commandes workspace create, replace et edit (`python3 app/megkit.py workspace …`) | Disponible, confirmation requise  |
-| Commandes `megkit` et `meg`, modules, interface                                   | Prévu, pas encore livré           |
+| Commandes courtes megkit et meg (pipx install --editable .)                       | Disponible depuis le dépôt cloné  |
+| Modules, interface                                                                | Prévu, pas encore livré           |
 
 ## Ce que le kit vérifie
 
