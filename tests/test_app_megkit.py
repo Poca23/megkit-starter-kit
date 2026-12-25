@@ -13,7 +13,7 @@ from app.megkit import USAGE, main
 
 class MegkitEntryPointTests(unittest.TestCase):
     def test_unknown_arguments_print_usage(self):
-        for arguments in ([], ["workspace", "remove", "x"]):
+        for arguments in ([], ["workspace", "inconnu", "x"]):
             output = io.StringIO()
             with contextlib.redirect_stdout(output):
                 self.assertEqual(main(arguments), 2)
