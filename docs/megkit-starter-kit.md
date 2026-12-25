@@ -4,11 +4,11 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 
 ## État actuel
 
-| Élément                                         | État                              |
-| ----------------------------------------------- | --------------------------------- |
-| Trois barrières (locale, pre-push, CI)          | Disponible                        |
-| Thèmes MEGKit Dark et Light (`megkit-theme/`)   | Disponible, installation manuelle |
-| Commandes `megkit` et `meg`, modules, interface | Prévu, pas encore livré           |
+| Élément                                                   | État                              |
+| --------------------------------------------------------- | --------------------------------- |
+| Trois barrières (locale, pre-push, CI)                    | Disponible                        |
+| Thèmes MEGKit Dark, Light et Accessible (`megkit-theme/`) | Disponible, installation manuelle |
+| Commandes `megkit` et `meg`, modules, interface           | Prévu, pas encore livré           |
 
 ## Ce que le kit vérifie
 
@@ -20,13 +20,25 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 
 Si vous contournez la barrière 2 (`git push --no-verify`), la barrière 3 bloque quand même.
 
-Le script lance trois vérifications :
+Le script lance cinq vérifications :
 
-| Vérification              | Règle                                           |
-| ------------------------- | ----------------------------------------------- |
-| `verifier_longueur`       | Aucun fichier ne dépasse la limite de lignes    |
-| `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test |
-| `verifier_tests`          | La commande de tests réussit                    |
+| Vérification              | Règle                                                                                                                                                                             |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `verifier_longueur`       | Aucun fichier ne dépasse la limite de lignes                                                                                                                                      |
+| `verifier_syntaxe`        | Python, JSON, XML, TOML ; délimiteurs ; PHP, JS, Shell et Go avec leurs outils ; erreurs courantes HTML, SQL et YAML (voir « Limites ») ; indentation et espaces finaux en Python |
+| `verifier_tests_presents` | Chaque fichier de `dossier_features` a son test                                                                                                                                   |
+| `verifier_tests`          | La commande de tests réussit                                                                                                                                                      |
+| `verifier_empreintes`     | Les fichiers du CORE correspondent à `deploy/empreintes.json` (`config.json` et `ci.yml` exclus)                                                                                  |
+
+Après une modification voulue du CORE, examinez le diff puis lancez `python3 deploy/empreintes.py recalculer`. L'ancien registre est sauvegardé en `.bak`.
+
+**Les fichiers du CORE portent la mention « Cœur MEGKit : ne pas modifier ».**
+
+Chaque contrôle ajoute une ligne (date, projet et résultat) au journal local `~/.megkit/journal.log`.
+Pour lire les 20 dernières lignes :
+
+- Linux et macOS : `tail -n 20 ~/.megkit/journal.log`
+- Windows (PowerShell) : `Get-Content $HOME\.megkit\journal.log -Tail 20 -Encoding utf8`
 
 ## Convention de nommage (obligatoire, fixe)
 
@@ -40,26 +52,26 @@ Exceptions : les fichiers `__init__` et `index` n'exigent pas de test.
 
 ## Installation dans un projet
 
-**Prérequis** : Python 3 (le script n'a aucune dépendance), Git, un dépôt GitHub.
+**Prérequis** : Python 3.11 ou plus (le script n'a aucune dépendance), Git, un dépôt GitHub.
 
 1. **Copiez** `deploy/` et `.github/workflows/ci.yml` à la racine du projet.
 2. **Éditez** `deploy/config.json` : extensions, dossiers, commande de tests (voir tableaux ci-dessous).
 3. **Installez le hook** : `sh deploy/install-hook.sh`
-4. **Vérifiez** : `python3 deploy/check.py` doit afficher trois `OK`.
+4. **Vérifiez** : `python3 deploy/check.py` doit afficher cinq `OK`.
 5. **Commitez et poussez** : la CI s'exécute (onglet Actions du dépôt).
 
 Vous pouvez aussi partir du bouton **Use this template** de la page GitHub du dépôt : il crée un nouveau dépôt qui contient déjà ces fichiers. Faites ensuite les étapes 2 à 5.
 
 ## Configuration
 
-| Clé                | Rôle                                      |
-| ------------------ | ----------------------------------------- |
-| `limite`           | Lignes maximum par fichier                |
-| `extensions`       | Extensions contrôlées                     |
-| `sources`          | Dossiers scannés pour la longueur         |
-| `dossier_features` | Dossier dont chaque fichier exige un test |
-| `dossier_tests`    | Dossier des tests                         |
-| `commande_tests`   | Commande qui lance tous les tests         |
+| Clé                | Rôle                                            |
+| ------------------ | ----------------------------------------------- |
+| `limite`           | Lignes maximum par fichier                      |
+| `extensions`       | Extensions contrôlées                           |
+| `sources`          | Dossiers scannés pour la longueur et la syntaxe |
+| `dossier_features` | Dossier dont chaque fichier exige un test       |
+| `dossier_tests`    | Dossier des tests                               |
+| `commande_tests`   | Commande qui lance tous les tests               |
 
 | Langage    | `extensions` | `dossier_features` | `commande_tests`       |
 | ---------- | ------------ | ------------------ | ---------------------- |
@@ -73,27 +85,52 @@ La CI fournie installe Python 3.14 (workflow « Barrière 3 - CI »). Pour un pr
 
 Chaque message donne le fichier, le pourquoi et la correction.
 
-| Message                     | Cause             | Correction                                              |
-| --------------------------- | ----------------- | ------------------------------------------------------- |
-| `… fait N lignes (max 100)` | Fichier trop long | Découpez-le                                             |
-| `… n'a pas de test`         | Test manquant     | Créez le fichier indiqué                                |
-| `Les tests échouent`        | Un test échoue    | Lancez la commande indiquée, corrigez la ligne signalée |
+| Message                                                             | Cause                              | Correction                                               |
+| ------------------------------------------------------------------- | ---------------------------------- | -------------------------------------------------------- |
+| `… fait N lignes (max 100)`                                         | Fichier trop long                  | Découpez-le                                              |
+| `… n'a pas de test`                                                 | Test manquant                      | Créez le fichier indiqué                                 |
+| `SyntaxError` ou `IndentationError`, avec fichier, ligne et extrait | Code Python invalide               | Corrigez la syntaxe ou l'indentation à l'endroit indiqué |
+| `Délimiteur : « … » mal placé` ou `non fermé`                       | `( ) [ ] { }` déséquilibrés        | Vérifiez la ligne indiquée et celles qui précèdent       |
+| `JSONDecodeError`, `ParseError` ou `TOMLDecodeError`                | Fichier JSON, XML ou TOML invalide | Corrigez à l'endroit indiqué                             |
+| `Les tests échouent`                                                | Un test échoue                     | Lancez la commande indiquée, corrigez la ligne signalée  |
 
 ## Thèmes VS Code
 
-Le dossier `megkit-theme/` contient **MEGKit Dark** et **MEGKit Light**, en JSON strict (sans commentaires).
+Le dossier `megkit-theme/` contient **MEGKit Dark**, **MEGKit Light**, **MEGKit Accessible Dark** et **MEGKit Accessible Light**, en JSON strict (sans commentaires).
 
-| Fichier                                 | Rôle                              |
-| --------------------------------------- | --------------------------------- |
-| `megkit-theme/package.json`             | Déclare les deux thèmes à VS Code |
-| `megkit-theme/themes/megkit-dark.json`  | Thème sombre                      |
-| `megkit-theme/themes/megkit-light.json` | Thème clair                       |
+| Fichier                                            | Rôle                                |
+| -------------------------------------------------- | ----------------------------------- |
+| `megkit-theme/package.json`                        | Déclare les quatre thèmes à VS Code |
+| `megkit-theme/themes/megkit-dark.json`             | Thème sombre                        |
+| `megkit-theme/themes/megkit-light.json`            | Thème clair                         |
+| `megkit-theme/themes/megkit-accessible-dark.json`  | Thème sombre accessible             |
+| `megkit-theme/themes/megkit-accessible-light.json` | Thème clair accessible              |
+
+Les thèmes accessibles visent un contraste du texte d'au moins 7:1. Leur rendu selon les différents daltonismes n'a pas encore été testé par des personnes concernées.
 
 **Installation manuelle, dans l'ordre :**
 
 1. Copiez le dossier `megkit-theme/` dans `~/.vscode/extensions/` (Windows : `%USERPROFILE%\.vscode\extensions\`).
 2. Rechargez VS Code : `Ctrl+Shift+P`, puis `Developer: Reload Window`.
-3. Choisissez le thème : `Ctrl+K Ctrl+T`, puis **MEGKit Dark** ou **MEGKit Light**.
+3. Choisissez le thème : `Ctrl+K Ctrl+T`, puis l'un des quatre thèmes **MEGKit**.
+
+### Mettre à jour le thème installé
+
+Après avoir modifié un thème, depuis la racine du dépôt, recopiez-le (les fichiers installés du même nom sont remplacés).
+
+Linux et macOS :
+
+```sh
+cp -r megkit-theme/. ~/.vscode/extensions/megkit-theme/
+```
+
+Windows (PowerShell) :
+
+```powershell
+Copy-Item -Recurse -Force megkit-theme\* "$env:USERPROFILE\.vscode\extensions\megkit-theme\"
+```
+
+Puis rechargez VS Code : `Ctrl+Shift+P`, `Developer: Reload Window`.
 
 Votre `settings.json` personnel n'est pas touché par cette installation. Il reste local et n'est pas versionné.
 
@@ -113,12 +150,15 @@ Ils sont listés dans `.gitignore`. Ne les ajoutez jamais à un commit.
 - La convention fixe peut ne pas convenir à un outil de test qui impose ses propres noms (non vérifié pour chaque outil).
 - Le thème s'installe à la main pour l'instant. La commande `megkit theme install` est prévue.
 - MEGKit détecte une modification, mais ne peut pas empêcher matériellement l'écriture d'un fichier.
+- Le contrôle des délimiteurs n'est pas une vérification complète de la syntaxe : de fausses alertes sont possibles (expressions régulières JS, texte JSX avec apostrophes, chaînes PHP sur plusieurs lignes). Ajoutez les extensions voulues dans `extensions`.
+- Le kit demande Python 3.11 ou plus (contrôle TOML). Les JSON avec commentaires (`tsconfig.json`, réglages VS Code) sont signalés en erreur s'ils sont contrôlés.
+- PHP, JS (`.js`), Shell et Go sont contrôlés avec `php`, `node`, `sh` ou `bash`, et `gofmt`. Si l'outil est absent, un `AVIS` s'affiche et le fichier n'est pas contrôlé par cet outil. Du JSX dans un fichier `.js` est signalé en erreur.
+- HTML, SQL et YAML : seules des erreurs courantes sont détectées (balises mal fermées, parenthèses ou guillemets SQL, tabulations d'indentation YAML). De fausses alertes sont possibles.
 
 ## Évolutions prévues
 
-1. Contrôles supplémentaires : lint, indentation, syntaxe, limite de lignes, TDD.
-2. Commandes `megkit` et `meg`, puis modules (IA, Terminaux, Thème, Tutorat, Transfert, Interface).
-3. Mises à jour sécurisées avec sauvegarde, tests et retour arrière.
+1. Commandes `megkit` et `meg`, puis modules (IA, Terminaux, Thème, Tutorat, Transfert, Interface).
+2. Mises à jour sécurisées avec sauvegarde, tests et retour arrière.
 
 Le détail est dans la feuille de route du projet.
 
