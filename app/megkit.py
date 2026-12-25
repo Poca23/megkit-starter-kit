@@ -9,8 +9,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app.features.status import status
 from app.features.workspace import add, list_workspaces
 from app.features.remove import remove
+from app.features.open import open_workspace
 
-USAGE = "Usage : python3 app/megkit.py status | workspace add <dossier> | workspace list | workspace remove <dossier>"
+USAGE = "Usage : python3 app/megkit.py status | workspace list | workspace add|open|remove <dossier>"
 
 
 def main(argv=None):
@@ -23,6 +24,8 @@ def main(argv=None):
         return list_workspaces()
     if len(arguments) == 3 and arguments[:2] == ["workspace", "remove"]:
         return remove(arguments[2])
+    if len(arguments) == 3 and arguments[:2] == ["workspace", "open"]:
+        return open_workspace(arguments[2])
     print(USAGE)
     return 2
 

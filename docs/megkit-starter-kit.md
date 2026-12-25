@@ -11,6 +11,7 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 | Commande status (`python3 app/megkit.py status`, depuis la racine du projet)   | Disponible, lecture seule         |
 | Commandes workspace add et list (`python3 app/megkit.py workspace …`)          | Disponible, registre local        |
 | Commande workspace remove (`python3 app/megkit.py workspace remove <dossier>`) | Disponible, dossier conservé      |
+| Commande workspace open (`python3 app/megkit.py workspace open <dossier>`)     | Disponible, VS Code requis        |
 | Commandes `megkit` et `meg`, modules, interface                                | Prévu, pas encore livré           |
 
 ## Ce que le kit vérifie
