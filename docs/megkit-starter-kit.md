@@ -4,11 +4,12 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 
 ## État actuel
 
-| Élément                                                   | État                              |
-| --------------------------------------------------------- | --------------------------------- |
-| Trois barrières (locale, pre-push, CI)                    | Disponible                        |
-| Thèmes MEGKit Dark, Light et Accessible (`megkit-theme/`) | Disponible, installation manuelle |
-| Commandes `megkit` et `meg`, modules, interface           | Prévu, pas encore livré           |
+| Élément                                                                      | État                              |
+| ---------------------------------------------------------------------------- | --------------------------------- |
+| Trois barrières (locale, pre-push, CI)                                       | Disponible                        |
+| Thèmes MEGKit Dark, Light et Accessible (`megkit-theme/`)                    | Disponible, installation manuelle |
+| Commande status (`python3 app/megkit.py status`, depuis la racine du projet) | Disponible, lecture seule         |
+| Commandes `megkit` et `meg`, modules, interface                              | Prévu, pas encore livré           |
 
 ## Ce que le kit vérifie
 
