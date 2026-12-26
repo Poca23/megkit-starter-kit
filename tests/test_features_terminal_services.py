@@ -24,7 +24,7 @@ class TerminalServicesTests(unittest.TestCase):
         return result, output.getvalue()
 
     def test_prompts_services_and_persists_commands_only_after_confirmation(self):
-        answers = iter(["python3 -m http.server", "", "o"])
+        answers = iter(["python3 -m http.server", "", "", "o"])
         prompts = []
 
         def confirm(prompt):
@@ -63,7 +63,7 @@ class TerminalServicesTests(unittest.TestCase):
         (self.root / "terminals.json").write_text(
             json.dumps(original), encoding="utf-8"
         )
-        answers = iter(["", "", "n"])
+        answers = iter(["", "", "", "n"])
         result, output = self.call(confirm=lambda _: next(answers))
         self.assertEqual(result, 1)
         self.assertEqual(

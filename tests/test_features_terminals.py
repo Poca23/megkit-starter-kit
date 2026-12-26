@@ -44,10 +44,10 @@ class TerminalsTests(unittest.TestCase):
         (self.root / "terminals.json").write_text(
             json.dumps({"version": 1, "terminals": ["Git"]}), encoding="utf-8"
         )
-        confirm = Mock(side_effect=["", "", "o"])
+        confirm = Mock(side_effect=["", "", "", "o"])
         result, output = self.call(confirm=confirm, platform="linux")
         self.assertEqual(result, 0)
-        self.assertEqual(confirm.call_count, 3)
+        self.assertEqual(confirm.call_count, 4)
         self.assertIn(str(backup), output)
         self.assertIn(str(target), output)
         self.assertEqual(backup.read_text(encoding="utf-8"), '{"foreign": true}\n')
@@ -89,3 +89,7 @@ class TerminalsTests(unittest.TestCase):
             (self.root / "terminals.json").read_text(encoding="utf-8"), raw
         )
         self.assertIn("déjà à jour", output)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -15,12 +15,13 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 | Commandes workspace create, replace et edit (`python3 app/megkit.py workspace …`) | Disponible, confirmation requise                                         |
 | Commandes courtes megkit et meg (pipx install --editable .)                       | Disponible depuis le dépôt cloné                                         |
 | Terminaux VS Code (megkit terminals generate, depuis la racine du projet)         | Génération locale, confirmation requise                                  |
+| Réglages VS Code MEGKit (`megkit-settings.json`)                                  | Proposition facultative pendant la génération des terminaux              |
 | Commande tree (`megkit tree`)                                                     | Disponible, lecture seule                                                |
 | Relance des terminaux (`megkit terminals run <nom ou all>`)                       | Disponible, depuis la racine du projet                                   |
 | Tout relancer dans VS Code (`Ctrl+Shift+B`, `Cmd+Shift+B` sur macOS)              | Arbre, Infos, Git et Tests ; Shell reste ouvert                          |
 | Icônes colorées des terminaux VS Code                                             | Couleurs du thème actif                                                  |
 | Terminaux Serveur et Base de données (`megkit terminals generate`)                | Commande configurable, confirmation requise, lancement manuel uniquement |
-| Terminal Tests | Lance les tests puis `deploy/check.py` |
+| Terminal Tests                                                                    | Lance les tests puis `deploy/check.py`                                   |
 | Modules, interface                                                                | Prévu, pas encore livré                                                  |
 
 ## Ce que le kit vérifie

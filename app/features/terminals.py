@@ -12,6 +12,7 @@ from app.features.terminal_services import collect_services
 def generate(root=None, confirm=None, platform=sys.platform):
     root, confirm = Path(root or Path.cwd()), confirm or input
     config_file, target = root / "terminals.json", root / ".vscode" / "tasks.json"
+    settings_target = root / ".vscode" / "settings.json"
     has_config = config_file.exists()
     try:
         config = (
@@ -36,6 +37,15 @@ def generate(root=None, confirm=None, platform=sys.platform):
         )
     if not collect_services(config, confirm):
         return 1
+    try:
+        propose = confirm("Proposer les réglages VS Code MEGKit ? (o/N) ")
+    except (EOFError, KeyboardInterrupt):
+        propose = ""
+    settings_text = None
+    if propose.strip().lower() == "o":
+        template = Path(__file__).resolve().parents[2] / "megkit-settings.json"
+        settings_text = "// Réglages MEGKit générés : vérifiez-les avant utilisation.\n"
+        settings_text += template.read_text(encoding="utf-8")
     print(
         "Attention : terminals.json est versionné ; ne mettez aucun mot de passe dans une commande."
     )
@@ -52,6 +62,10 @@ def generate(root=None, confirm=None, platform=sys.platform):
     tasks_changed = (
         not target.exists() or target.read_text(encoding="utf-8") != tasks_text
     )
+    settings_changed = settings_text is not None and (
+        not settings_target.exists()
+        or settings_target.read_text(encoding="utf-8") != settings_text
+    )
     return confirm_and_write(
         config_file,
         target,
@@ -61,4 +75,7 @@ def generate(root=None, confirm=None, platform=sys.platform):
         tasks_text,
         has_config,
         confirm,
+        settings_target,
+        settings_changed,
+        settings_text,
     )
