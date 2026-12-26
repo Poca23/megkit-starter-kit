@@ -7,6 +7,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.features.create import create
+from app.features.disable import disable as disable_terminals
 from app.features.edit import edit
 from app.features.open import open_workspace
 from app.features.remove import remove
@@ -18,7 +19,7 @@ from app.features.tree import show_tree
 from app.features.workspace import add, list_workspaces
 
 USAGE = (
-    "Usage : megkit status | tree | terminals generate|run <nom|all> [--shell] | "
+    "Usage : megkit status | tree | terminals generate|disable|run <nom|all> [--shell] | "
     "workspace list | workspace add|create|open|remove <dossier> | "
     "workspace replace <ancien> <nouveau> | workspace edit <dossier> <nom>"
 )
@@ -32,6 +33,8 @@ def main(argv=None):
         return show_tree()
     if arguments == ["terminals", "generate"]:
         return generate_terminals()
+    if arguments == ["terminals", "disable"]:
+        return disable_terminals()
     if len(arguments) in (3, 4) and arguments[:2] == ["terminals", "run"]:
         shell = arguments[-1] == "--shell"
         if len(arguments) == 4 and not shell:
