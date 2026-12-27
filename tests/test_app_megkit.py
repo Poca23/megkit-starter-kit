@@ -35,6 +35,11 @@ class MegkitEntryPointTests(unittest.TestCase):
             self.assertTrue((home / ".megkit" / "workspaces.json").is_file())
             self.assertIn(home.name, output.getvalue())
 
+    @patch("app.megkit.theme_status", return_value=0)
+    def test_theme_status_dispatch(self, action):
+        self.assertEqual(main(["theme", "status"]), 0)
+        action.assert_called_once_with()
+
     @patch("app.megkit.show_tree", return_value=0)
     def test_tree_dispatch(self, show):
         self.assertEqual(main(["tree"]), 0)

@@ -23,6 +23,7 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 | Icônes colorées des terminaux VS Code                                             | Couleurs du thème actif                                                  |
 | Terminaux Serveur et Base de données (`megkit terminals generate`)                | Commande configurable, confirmation requise, lancement manuel uniquement |
 | Terminal Tests                                                                    | Lance les tests puis `deploy/check.py`                                   |
+| Thème (`megkit theme status`)                                                     | Disponible, lecture seule                                                |
 | Modules, interface                                                                | Prévu, pas encore livré                                                  |
 
 ## Ce que le kit vérifie
