@@ -15,13 +15,14 @@ from app.features.replace import replace
 from app.features.run import run as run_terminal
 from app.features.status import status
 from app.features.theme_install import install as theme_install
+from app.features.theme_uninstall import uninstall as theme_uninstall
 from app.features.theme_status import status as theme_status
 from app.features.terminals import generate as generate_terminals
 from app.features.tree import show_tree
 from app.features.workspace import add, list_workspaces
 
 USAGE = (
-    "Usage : megkit status | theme status | theme install | tree | terminals generate|disable|run <nom|all> [--shell] | "
+    "Usage : megkit status | theme status | theme install | theme uninstall | tree | terminals generate|disable|run <nom|all> [--shell] | "
     "workspace list | workspace add|create|open|remove <dossier> | "
     "workspace replace <ancien> <nouveau> | workspace edit <dossier> <nom>"
 )
@@ -35,6 +36,8 @@ def main(argv=None):
         return theme_status()
     if arguments == ["theme", "install"]:
         return theme_install()
+    if arguments == ["theme", "uninstall"]:
+        return theme_uninstall()
     if arguments == ["tree"]:
         return show_tree()
     if arguments == ["terminals", "generate"]:

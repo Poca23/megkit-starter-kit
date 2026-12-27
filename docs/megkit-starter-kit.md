@@ -25,6 +25,7 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 | Terminal Tests                                                                    | Lance les tests puis `deploy/check.py`                                   |
 | Thème (`megkit theme status`)                                                     | Disponible, lecture seule                                                |
 | Thème (`megkit theme install`)                                                    | Disponible, avec confirmation et sauvegarde                              |
+| Thème (`megkit theme uninstall`)                                                  | Disponible, double confirmation et sauvegarde                            |
 | Modules, interface                                                                | Prévu, pas encore livré                                                  |
 
 ## Ce que le kit vérifie

@@ -41,6 +41,21 @@ def build(target):
                 archive.write(path, f"extension/{name}")
 
 
+def backup():
+    old = installed()
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    target = BACKUPS / f"{old.name}-{stamp}.bak"
+    shutil.copytree(old, target)
+    print(f"Sauvegarde : {target}")
+
+
+def run_code(code, *arguments):
+    command = [code, *arguments]
+    if os.environ.get("VSCODE_EXTENSIONS"):
+        command += ["--extensions-dir", os.environ["VSCODE_EXTENSIONS"]]
+    return subprocess.run(command).returncode
+
+
 def install():
     current = state()
     if current == "à jour":
@@ -54,19 +69,12 @@ def install():
         print("Installation annulée.")
         return 0
     if current == "différent":
-        old = installed()
-        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        backup = BACKUPS / f"{old.name}-{stamp}.bak"
-        shutil.copytree(old, backup)
-        print(f"Sauvegarde : {backup}")
+        backup()
     with tempfile.TemporaryDirectory(prefix="megkit-", dir=Path.home()) as folder:
         vsix = Path(folder) / "megkit-theme.vsix"
         build(vsix)
-        command = [code, "--install-extension", str(vsix), "--force"]
-        if os.environ.get("VSCODE_EXTENSIONS"):
-            command += ["--extensions-dir", os.environ["VSCODE_EXTENSIONS"]]
-        result = subprocess.run(command)
-    if result.returncode:
+        failed = run_code(code, "--install-extension", str(vsix), "--force")
+    if failed:
         print("Échec de l'installation : lisez le message de VS Code ci-dessus.")
         return 1
     print("Thème installé. Rechargez VS Code.")
