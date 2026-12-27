@@ -14,7 +14,7 @@ def read(path):
     return data
 
 
-def state(extensions=None):
+def installed(extensions=None):
     default = os.environ.get("VSCODE_EXTENSIONS") or Path.home() / ".vscode/extensions"
     root = Path(extensions or default)
     package = read(SOURCE / "package.json")
@@ -25,8 +25,14 @@ def state(extensions=None):
             for item in read(root / "extensions.json")
             if item["identifier"]["id"].lower() == name
         )
-        folder = root / entry["relativeLocation"]
+        return root / entry["relativeLocation"]
     except (OSError, ValueError, KeyError, StopIteration):
+        return None
+
+
+def state(extensions=None):
+    folder = installed(extensions)
+    if folder is None:
         return "non installé"
     try:
         same = all(

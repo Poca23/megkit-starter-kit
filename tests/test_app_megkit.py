@@ -40,6 +40,11 @@ class MegkitEntryPointTests(unittest.TestCase):
         self.assertEqual(main(["theme", "status"]), 0)
         action.assert_called_once_with()
 
+    @patch("app.megkit.theme_install", return_value=0)
+    def test_theme_install_dispatch(self, action):
+        self.assertEqual(main(["theme", "install"]), 0)
+        action.assert_called_once_with()
+
     @patch("app.megkit.show_tree", return_value=0)
     def test_tree_dispatch(self, show):
         self.assertEqual(main(["tree"]), 0)

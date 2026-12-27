@@ -24,6 +24,7 @@ Ce guide explique comment utiliser les **trois barrières de déploiement** de M
 | Terminaux Serveur et Base de données (`megkit terminals generate`)                | Commande configurable, confirmation requise, lancement manuel uniquement |
 | Terminal Tests                                                                    | Lance les tests puis `deploy/check.py`                                   |
 | Thème (`megkit theme status`)                                                     | Disponible, lecture seule                                                |
+| Thème (`megkit theme install`)                                                    | Disponible, avec confirmation et sauvegarde                              |
 | Modules, interface                                                                | Prévu, pas encore livré                                                  |
 
 ## Ce que le kit vérifie
